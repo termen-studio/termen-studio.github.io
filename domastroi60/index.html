@@ -14,7 +14,7 @@
 .copy .row { display: flex; align-items: center; gap: 1.6vw; flex-wrap: wrap; margin-top: 2.6vw; }
 .stack { position: relative; }
 .big { position: absolute; inset: 0 0 0 9%; border-radius: clamp(12px, 1vw, 22px); overflow: hidden; box-shadow: 0 2.4vw 6vw rgba(0, 0, 0, .45); }
-.big img { width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; }
+.big img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .big .chip { position: absolute; left: 56%; top: 30%; }
 .small { position: absolute; left: 0; bottom: 7%; width: 31%; }
 .small figure { margin: 0; border-radius: clamp(10px, .8vw, 18px); overflow: hidden; box-shadow: 0 1.6vw 4vw rgba(0, 0, 0, .5); outline: clamp(4px, .35vw, 8px) solid var(--forest); }
@@ -37,8 +37,8 @@
   .small { width: 54%; left: 6%; bottom: 0; }
 }
 /* palette from their own photo */
-:root { --forest: #1b201e; --forest-2: #232927; --gold: #c58e5c; --gold-2: #d6a77c; --gold-ink: #7e5430; }
-.chip { background: color-mix(in srgb, #1b201e 86%, transparent); }
+:root { --forest: #171a24; --forest-2: #1f232e; --gold: #c58e5c; --gold-2: #d6a77c; --gold-ink: #7e5430; }
+.chip { background: color-mix(in srgb, #171a24 86%, transparent); }
 </style>
 </head>
 <body>
@@ -52,11 +52,11 @@
     <p class="kicker in-1">Каркасные дома · Псков</p>
     <h1 class="in-2">Каркасные дома и&nbsp;бани <em>в&nbsp;Пскове и&nbsp;области</em></h1>
     <p class="lead in-3">Готовый проект или&nbsp;индивидуальный под&nbsp;ваши нужды. Аккредитованные партнёры Сбербанка и&nbsp;Россельхозбанка.</p>
-    <div class="row in-4"><a class="btn" href="https://domastroi60.ru/">Популярные проекты<small>от 3,5 млн ₽</small></a><p class="live" data-at="57.820,28.330,в Пскове" hidden></p></div>
+    <div class="row in-4"><a class="btn" href="https://domastroi60.ru/">Популярные проекты<small>с ценами</small></a><p class="live" data-at="57.820,28.330,в Пскове" hidden></p></div>
   </div>
   <div class="stack">
-    <div class="big in-5"><img src="media/big.jpg" alt="Дом с балконом среди сосен" width="2560" height="1920"><span class="chip"><i></i>Каркасный дом</span></div>
-    <div class="small in-6"><figure><img src="media/small.jpg" alt="Дом с тёмным фасадом" width="1160" height="870"></figure><span class="chip">Проект</span></div>
+    <div class="big in-5"><img src="media/big.jpg" alt="Дом среди берёз" width="2560" height="1920"><span class="chip"><i></i>Каркасный дом</span></div>
+    <div class="small in-6"><figure><img src="media/small.jpg" alt="Дом с балконом" width="1160" height="870"></figure><span class="chip">Проект</span></div>
   </div>
 </section>
 <script src="v.js"></script>
