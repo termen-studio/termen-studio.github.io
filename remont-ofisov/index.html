@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ремонт офисов в бизнес-центрах — концепт первого экрана</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f2f0; --sheet:#ffffff; --ink:#15191c; --muted:#4a5157; --track:#e3e6e3;
+  --accent:#2e6b3a; --accent-hover:#255a30; --accent-ink:#ffffff; --bar:#15191c;
+  --m:clamp(16px,2.2vw,32px);
+  --font:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font:400 1.0625rem/1.5 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{padding:0 var(--m)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px;font-size:1rem}
+.mark{font-weight:700;letter-spacing:-.01em;text-decoration:none;font-size:1.125rem}
+.links{display:flex;gap:28px}
+.links a{text-decoration:none;padding:8px 0}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:end;padding:clamp(16px,3.5vh,40px) 0 clamp(24px,4vh,40px)}
+h1{grid-column:1/8;font-weight:700;font-size:clamp(2.6rem,5.3vw,5.25rem);line-height:.98;letter-spacing:-.045em}
+.side{grid-column:8/13}
+.lead{max-width:44ch}
+.fears{list-style:none;margin-top:18px;display:grid;gap:10px}
+.fears li{padding-left:28px;position:relative;max-width:46ch}
+.fears li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;background:var(--accent)}
+.fears b{font-weight:700}
+.band{position:relative;height:clamp(380px,49vh,480px);overflow:hidden;background:#c9cdca}
+.band img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;transform:scale(1.32);transform-origin:46% 58%}
+.sheet{position:absolute;right:28px;bottom:28px;width:min(540px,calc(100% - 56px));background:var(--sheet);padding:20px 22px 22px;font-variant-numeric:tabular-nums}
+.sheet-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sheet-h b{font-weight:700;font-size:1.125rem}
+.sheet-h output{font-weight:700}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px;margin:6px 0 8px;cursor:pointer}
+.g{list-style:none;display:grid;gap:7px}
+.g li{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:12px;font-size:1rem}
+.g .t{position:relative;display:block;height:14px;background:var(--track)}
+.g .b{position:absolute;top:0;bottom:0;background:var(--bar);transform-origin:left center;transition:left .35s ease,width .35s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.g li.uk .b{background:var(--accent)}
+.g li.uk span{font-weight:700}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px}
+.sum p{font-size:1rem;line-height:1.35}
+.sum strong{font-weight:700}
+.btn{display:inline-block;white-space:nowrap;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:14px 22px;transition:background .2s,transform .15s}
+.btn:hover{background:var(--accent-hover)}
+.btn:active{transform:translateY(1px)}
+a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.foot{display:flex;justify-content:space-between;gap:16px;padding:10px 0 14px;font-size:.875rem;color:var(--muted)}
+.rise{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.rise.in{opacity:1;transform:none}
+.grow .b{transform:scaleX(0)}
+.grow.in .b{transform:scaleX(1)}
+@media (max-width:900px){
+  .links{display:none}
+  .hero{display:block}
+  h1{font-size:clamp(2.4rem,10vw,3.6rem)}
+  .side{margin-top:18px}
+  .band{height:auto;overflow:visible;background:none}
+  .band img{height:52svh;transform:none}
+  .sheet{position:static;width:100%;margin-top:0}
+  .g li{grid-template-columns:132px 1fr;font-size:.9375rem}
+  .sum{flex-direction:column;align-items:stretch}
+  .btn{text-align:center}
+  .foot{flex-direction:column;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rise,.grow .b{opacity:1;transform:none;transition:none}
+}
+.no-js .rise{opacity:1;transform:none}.no-js .grow .b{transform:none}
+</style>
+</head>
+<body class="no-js">
+<div class="wrap">
+  <nav aria-label="Разделы">
+    <a class="mark" href="#">Офис под ключ</a>
+    <div class="links"><a href="#">Работы</a><a href="#">Как работаем</a><a href="#">Контакты</a></div>
+  </nav>
+
+  <header class="hero">
+    <h1 class="rise">Ремонт офиса в&nbsp;срок из&nbsp;договора</h1>
+    <div class="side">
+      <p class="lead rise">Отделываем офисы в&nbsp;бизнес-центрах под&nbsp;ключ: от&nbsp;проекта до&nbsp;уборки перед въездом.</p>
+      <ul class="fears">
+        <li class="rise"><b>Срок</b> записан в&nbsp;договоре, за&nbsp;каждый день просрочки платим мы.</li>
+        <li class="rise"><b>Смета</b> фиксируется до&nbsp;начала работ и&nbsp;не&nbsp;растёт по&nbsp;ходу.</li>
+        <li class="rise"><b>Управляющую компанию БЦ</b> берём на&nbsp;себя: проект, допуск, пропуска.</li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="band rise" aria-labelledby="gt">
+    <img data-lqip style="background:#2a211c url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAVACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDqr67Ft88vApkOr7oxsGVNVfEbL5GGGRmsaw1OKOAhBlVJyfSpb1EdMl6HYjBzViJmlbCqawLbUoHTzm4U966Owl3pujAIIFMRzd6zXJO88elUYNMiVWVWIDHmiikhl+206FYhFklR7Vt2v7khVPGMUUVRPU//2Q==) center/cover" src="media/office.jpg" alt="Готовый офис-опенспейс с открытыми вентиляционными коробами и стеклянным фасадом" width="2600" height="1733">
+    <div class="sheet">
+      <div class="sheet-h"><b id="gt">График работ</b><label for="area">Офис <output id="areav" for="area">300&nbsp;м²</output></label></div>
+      <input id="area" type="range" min="80" max="2000" step="20" value="300" aria-label="Площадь офиса, м²">
+      <ul class="g grow" id="g">
+        <li><span>Проект и&nbsp;смета</span><i class="t"><i class="b"></i></i></li>
+        <li class="uk"><span>Согласование с&nbsp;УК</span><i class="t"><i class="b"></i></i></li>
+        <li><span>Черновые</span><i class="t"><i class="b"></i></i></li>
+        <li><span>Инженерия</span><i class="t"><i class="b"></i></i></li>
+        <li><span>Чистовая</span><i class="t"><i class="b"></i></i></li>
+        <li><span>Сдача и&nbsp;уборка</span><i class="t"><i class="b"></i></i></li>
+      </ul>
+      <div class="sum">
+        <p><strong id="total">48 рабочих дней</strong><br>из&nbsp;них согласование с&nbsp;УК&nbsp;— <span id="ukd">5</span>, его ведём мы</p>
+        <a class="btn" href="#">Получить смету</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot"><span>Концепт. Сроки в&nbsp;графике условные.</span><span>Фото: Influence Media, CC&nbsp;BY&nbsp;4.0, Wikimedia Commons</span></div>
+</div>
+<script>
+document.body.classList.remove('no-js');
+(function(){
+  var area=document.getElementById('area'), out=document.getElementById('areav'),
+      bars=[].slice.call(document.querySelectorAll('#g .b')), tot=document.getElementById('total'), ukd=document.getElementById('ukd');
+  function plural(n){var a=n%10,b=n%100;return (a===1&&b!==11)?'рабочий день':(a>=2&&a<=4&&(b<10||b>=20))?'рабочих дня':'рабочих дней'}
+  function plan(){
+    var A=+area.value, c=Math.ceil;
+    var d1=c(7+A/200), s2=d1, d2=5, s3=s2+d2, d3=c(A/25), s4=s3+c(d3*.5), d4=c(A/30),
+        s5=Math.max(s3+d3,s4+d4), d5=c(A/20), s6=s5+d5, d6=3, T=s6+d6;
+    var st=[[0,d1],[s2,d2],[s3,d3],[s4,d4],[s5,d5],[s6,d6]];
+    st.forEach(function(x,i){bars[i].style.left=(x[0]/T*100)+'%';bars[i].style.width=(x[1]/T*100)+'%'});
+    out.textContent=A.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' м²';
+    tot.textContent=T+' '+plural(T); ukd.textContent=d2;
+  }
+  area.addEventListener('input',plan); plan();
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var r=[].slice.call(document.querySelectorAll('.rise')), g=document.getElementById('g');
+  if(reduce){r.forEach(function(e){e.classList.add('in')});g.classList.add('in')}
+  else{r.forEach(function(e,i){setTimeout(function(){e.classList.add('in')},60+i*90)});
+    setTimeout(function(){g.classList.add('in')},700)}
+})();
+</script>
+<script data-goatcounter="https://termen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
