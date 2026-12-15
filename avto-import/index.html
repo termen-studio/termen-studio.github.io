@@ -4,100 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Авто из Японии под ключ — концепт первого экрана</title>
+<title>Япония под ключ: концепт сайта по доставке авто</title>
+<meta name="theme-color" content="#0b0d10">
+<link rel="preload" as="image" href="media/poster.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
-:root{--base:#0d0d0e;--ink:#f3f4f5;--muted:#a4a9ae;--accent:#d22f25;--accent-hover:#b8261d;--m:clamp(16px,2.2vw,32px);--font:"Inter Tight",system-ui,sans-serif}
+:root{--night:#0b0d10;--paint:#ebe9e3;--dim:#a9b0b5;--red:#c8171d;--red2:#a90f15;--lit:#dfe3e3;--ink:#12181c;--navy:#1f4356;--m:clamp(16px,2.4vw,44px);
+--d:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--t:"Sofia Sans",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--base)}
-body{font:400 1.0625rem/1.45 var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+html{font-size:clamp(16px,.55vw + 8px,22px);background:var(--night);scroll-behavior:smooth}
+body{font:400 1.125rem/1.45 var(--t);color:var(--paint);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
-nav{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;align-items:center;gap:28px;height:68px;padding:0 var(--m)}
-.mark{font-weight:600;font-size:1.0625rem;text-decoration:none;margin-right:auto}
-nav a:not(.mark){text-decoration:none;color:var(--muted);padding:8px 0;transition:color .2s}
-nav a:not(.mark):hover{color:var(--ink)}
-.lead{display:none}
-.scene{position:absolute;left:0;right:0;bottom:0;aspect-ratio:2400/1783;container-type:inline-size}
-.scene img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.scene .car{z-index:2;filter:brightness(.93) contrast(1.06)}
-h1{position:absolute;z-index:1;left:0;right:0;top:29.5%;text-align:center;font-weight:800;font-size:8.7cqw;line-height:.8;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
-.row{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:clamp(14px,2.4vh,26px);display:grid;grid-template-columns:1.25fr 1fr auto;gap:clamp(20px,3vw,48px);align-items:end;font-variant-numeric:tabular-nums}
-.price small,.lot label,.go small{display:block;color:var(--muted);font-size:.9375rem}
-.price b{display:block;font-weight:600;font-size:clamp(2rem,1.2rem + 1.9vw,3rem);line-height:1.05;letter-spacing:-.03em}
-.price .parts{color:var(--muted);font-size:.9375rem;margin-top:4px}
-.lot label{display:flex;justify-content:space-between;gap:12px}
-.lot output{color:var(--ink);font-weight:500}
-input[type=range]{width:100%;accent-color:var(--accent);height:28px;cursor:pointer}
-.go{text-align:right}
-.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:16px 26px;transition:background .2s,transform .15s}
-.btn:hover{background:var(--accent-hover)}.btn:active{transform:translateY(1px)}
-.go small{margin-top:6px;font-size:.875rem}
-a:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-/* motion: the title rises from behind the roof */
-h1{transform:translateY(38%);opacity:0;transition:transform 1.4s cubic-bezier(.16,.8,.2,1),opacity .8s ease}
-.on h1{transform:none;opacity:1}
-.scene .bg{transform:scale(1.04);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
-.on .scene .bg{transform:none}
-.row>*,.lead{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
-.on .row>*,.on .lead{opacity:1;transform:none}
-.on .row>:nth-child(1){transition-delay:.7s}.on .row>:nth-child(2){transition-delay:.8s}.on .row>:nth-child(3){transition-delay:.9s}.on .lead{transition-delay:.5s}
-.flash{animation:flash .5s ease}@keyframes flash{from{color:#ffd2cd}to{color:inherit}}
-@media (max-width:860px){
-  .hero{height:auto;min-height:0;overflow:visible;padding-bottom:20px}
-  nav{position:relative}
-  nav a:not(.mark){display:none}
-  .lead{display:block;position:relative;padding:0 16px;margin-top:4px;color:var(--muted)}
-  .scene{position:relative;width:150vw;margin-left:-6vw;margin-top:8px}
-  h1{top:12.5%;left:calc(6vw + 16px);right:auto;text-align:left;font-size:10cqw;white-space:normal;line-height:.86}
-  .row{position:relative;left:0;right:0;bottom:0;margin-top:-6vw;padding:0 16px;grid-template-columns:1fr;gap:18px}
-  .go{text-align:left}.btn{display:block;text-align:center}
+/* ---- film */
+#film{position:relative;height:430vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--night)}
+.media{position:absolute;inset:0}
+.media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 50%;display:block}
+#seq{visibility:hidden}.scrub #seq{visibility:visible}
+#blink{opacity:0;transition:opacity .07s linear}#blink.on{opacity:1}
+nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:30px;height:72px;padding:0 var(--m)}
+.mark{font-weight:700;text-decoration:none;margin-right:auto}
+nav a:not(.mark){text-decoration:none;padding:10px 0;opacity:.82;transition:opacity .2s}nav a:not(.mark):hover{opacity:1}
+.say{position:absolute;z-index:4;opacity:0;visibility:hidden;will-change:opacity,transform}
+h1,.say h2{font-family:var(--d);font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.86}
+#s0{inset:0;visibility:visible;pointer-events:none}
+h1{position:absolute;left:0;right:0;top:calc(72px - .6vh);text-align:center;font-size:min(7.1vw,12.6vh)}
+h1 span{display:block;overflow:hidden;padding:.2em 0 .05em;margin-bottom:-.19em}h1 i{display:block;font-style:normal;transform:translateY(128%);transition:transform 1s cubic-bezier(.16,.84,.24,1)}
+h1 span+span i{transition-delay:.09s}
+.ready h1 i{transform:none}
+.foot{position:absolute;left:var(--m);right:var(--m);bottom:clamp(18px,3.6vh,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;opacity:0;transform:translateY(16px);transition:opacity .7s .35s,transform .7s .35s}
+.ready .foot{opacity:1;transform:none;pointer-events:auto}
+.foot p{max-width:17em;font-size:1.25rem;line-height:1.3}
+.btn{display:inline-block;background:var(--red);color:#fff;font:700 1.125rem/1 var(--t);text-decoration:none;border:0;padding:21px 30px;cursor:pointer;transition:background .2s,transform .12s}
+.btn:hover{background:var(--red2)}.btn:active{transform:translateY(2px)}
+.say h2{font-size:min(17vw,31vh)}
+.say p{font-size:1.375rem;line-height:1.32;max-width:19em}
+#s1{right:var(--m);top:11vh;text-align:right}#s1 p{margin-left:auto}
+#s2{left:var(--m);top:10vh;display:flex;align-items:flex-start;gap:2.2vw}#s2 p{padding-top:.5vh}#s2 h2{font-size:min(15.5vw,27vh)}
+#s3{right:var(--m);top:10vh;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:2.2vw;text-align:right}#s3 p{max-width:15em;padding-top:.5vh}#s3 h2{font-size:min(15vw,28vh)}
+/* ---- calculator: we are inside the lit container now */
+#calc{background:var(--lit);color:var(--ink);padding:clamp(64px,10vh,120px) var(--m) clamp(40px,6vh,72px)}
+#calc h2{font:900 min(8vw,8rem)/.86 var(--d);text-transform:uppercase;margin-bottom:clamp(16px,3.4vh,40px)}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,96px);align-items:end}
+.sum{font:900 min(13.2vw,17rem)/.8 var(--d);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.sum small{font-size:.42em;margin-left:.06em}
+.ctl{display:grid;gap:26px;padding-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:600 1.125rem/1 var(--t);color:var(--ink);background:#c9d0d1;border:0;padding:16px 20px;cursor:pointer;transition:background .18s,color .18s}
+.seg button:hover{background:#b9c2c4}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ctl label{display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.ctl output{font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:#b4bec0}
+input[type=range]::-moz-range-track{height:8px;background:#b4bec0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:38px;margin-top:-15px;background:var(--red);border:0}
+input[type=range]::-moz-range-thumb{width:26px;height:38px;border-radius:0;background:var(--red);border:0}
+.train{display:flex;gap:6px;margin-top:clamp(36px,6vh,72px)}
+.box{--c:var(--navy);flex:1 1 0;min-width:0;transition:flex-grow .45s cubic-bezier(.2,.8,.2,1)}
+.box b{display:block;height:clamp(84px,15vh,150px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 5px,transparent 5px 11px,rgba(0,0,0,.22) 11px 16px,transparent 16px 22px),var(--c);border:solid var(--c);border-width:9px 6px;outline:1px solid rgba(0,0,0,.18);outline-offset:-9px}
+.box span{display:block;margin-top:10px;font-weight:600;line-height:1.25}
+.box em{display:block;font-style:normal;font-variant-numeric:tabular-nums}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:clamp(32px,5vh,56px)}
+.send .alt{background:var(--ink)}.send .alt:hover{background:#000}
+.note{max-width:62em;margin-top:26px;font-size:1rem;color:#3b464c}
+footer{background:var(--night);padding:26px var(--m);font-size:.9375rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff9a2e;outline-offset:3px}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+ nav{height:60px}nav a:not(.mark){display:none}
+ #film{height:380vh}
+ .media{top:23svh;bottom:auto;height:65svh;-webkit-mask-image:linear-gradient(#0000,#000 16%,#000 80%,#0000);mask-image:linear-gradient(#0000,#000 16%,#000 80%,#0000)}
+ h1{top:60px;font-size:min(14.4vw,12svh)}
+ .foot{display:block;bottom:20px}.foot p{max-width:none;font-size:1.125rem;margin-bottom:14px}.btn{display:block;text-align:center}
+ .say h2{font-size:27vw}.say p{font-size:1.1875rem}
+ #s1,#s2,#s3{left:16px;right:16px;top:64px;text-align:left;display:block}#s1 p,#s3 p{margin:0}#s2 h2{font-size:27vw}#s3 h2{font-size:25vw}
+ .grid{grid-template-columns:minmax(0,1fr)}#calc h2{font-size:17vw;margin-bottom:12px}.sum{font-size:23vw}
+ .train{display:grid;gap:10px}.box{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+ .box b{height:46px;width:var(--w,100%);transition:width .45s cubic-bezier(.2,.8,.2,1)}.box span{display:flex;justify-content:space-between;margin-top:6px}.box em{font-weight:400}
+ .send .btn{width:100%}
 }
-@media (prefers-reduced-motion:reduce){h1,.scene .bg,.row>*,.lead{transition:none!important;transform:none!important;opacity:1!important}}
-.no-js h1,.no-js .row>*,.no-js .lead{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#film{height:100svh}h1 i,.foot,.box,.box b{transition:none}}
 </style>
 </head>
-<body class="no-js">
-<main class="hero" id="hero">
-  <nav aria-label="Разделы"><a class="mark" href="#">Авто под заказ</a><a href="#">Каталог</a><a href="#">Как везём</a><a href="#">Отзывы</a></nav>
-  <p class="lead">Подбираем на&nbsp;аукционах Японии, Кореи и&nbsp;Китая. Таможня и&nbsp;доставка уже в&nbsp;цене, которую вы видите до&nbsp;покупки.</p>
-  <div class="scene">
-    <img class="bg" src="media/scene_bg.webp" alt="" width="2400" height="1783">
-    <h1>Из&nbsp;Японии под&nbsp;ключ</h1>
-    <img class="car" src="media/scene_car.webp" alt="Белая Honda Vezel на мокрой улице в Японии" width="2400" height="1783">
+<body>
+<section id="film" aria-label="Как машина приезжает к вам">
+ <span id="how" style="position:absolute;top:22%"></span>
+ <div class="stage" id="stage">
+  <div class="media">
+   <video id="intro" muted playsinline preload="auto" poster="media/poster.webp" aria-label="Двери контейнера с надписью «Япония под ключ» открываются, выезжает красная машина"></video>
+   <canvas id="seq" width="1600" height="900" aria-hidden="true"></canvas>
+   <img id="blink" src="media/blink.webp" alt="" aria-hidden="true">
   </div>
-  <div class="row">
-    <div class="price">
-      <small>Honda Vezel e:HEV Z, 2021, 1,5&nbsp;л&nbsp;— под ключ во&nbsp;Владивостоке</small>
-      <b id="total">1&#8239;737&#8239;200&nbsp;₽</b>
-      <p class="parts" id="parts">лот 1&#8239;247&#8239;000 · доставка 180&#8239;000 · пошлина 245&#8239;000 · утильсбор и&nbsp;оформление 65&#8239;200</p>
-    </div>
-    <div class="lot">
-      <label for="lot">Цена лота на&nbsp;аукционе <output id="lotv" for="lot">¥2&#8239;150&#8239;000</output></label>
-      <input id="lot" type="range" min="1200000" max="3500000" step="50000" value="2150000">
-    </div>
-    <div class="go">
-      <a class="btn" href="#">Рассчитать мою машину</a>
-      <small>Таможня и&nbsp;доставка уже в&nbsp;цене</small><small>Концепт, цифры условные · фото: Oq10pass, CC0</small>
-    </div>
+  <nav aria-label="Разделы"><a class="mark" href="#film">Авто под заказ</a><a href="#calc">Каталог</a><a href="#how">Как везём</a><a href="#calc">Калькулятор</a></nav>
+  <div class="say" id="s0">
+   <h1><span><i>Цена с&nbsp;таможней</i></span><span><i>ещё до&nbsp;покупки</i></span></h1>
+   <div class="foot"><p>Везём машины с&nbsp;аукционов Японии, Кореи, Китая и&nbsp;США под ключ.</p><a class="btn" id="cta" href="#calc">Рассчитать мою машину</a></div>
   </div>
-</main>
+  <div class="say" id="s1"><h2>Лот</h2><p>Находим машину на&nbsp;аукционе и&nbsp;переводим аукционный лист.</p></div>
+  <div class="say" id="s2"><h2>Море</h2><p>Грузим, закрываем контейнер, встречаем во&nbsp;Владивостоке.</p></div>
+  <div class="say" id="s3"><h2>Таможня</h2><p>Пошлина, утильсбор и&nbsp;документы уже в&nbsp;вашей сумме.</p></div>
+ </div>
+</section>
+<section id="calc">
+ <h2>Соберите свою цену</h2>
+ <div class="grid">
+  <p class="sum" aria-live="polite"><span id="sum">0</span><small>₽</small></p>
+  <div class="ctl">
+   <div class="seg" id="seg" role="group" aria-label="Страна"><button data-c="JPY" aria-pressed="true">Япония</button><button data-c="KRW" aria-pressed="false">Корея</button><button data-c="CNY" aria-pressed="false">Китай</button><button data-c="USD" aria-pressed="false">США</button></div>
+   <div><label for="lot">Цена машины <output id="lotv" for="lot"></output></label><input type="range" id="lot"></div>
+   <div><label for="vol">Объём двигателя <output id="volv" for="vol"></output></label><input type="range" id="vol" min="0.7" max="3" step="0.1" value="1.5"></div>
+  </div>
+ </div>
+ <div class="train" id="train">
+  <div class="box" data-k="lot" style="--c:#1f4356"><b></b><span>Машина<em></em></span></div>
+  <div class="box" data-k="sea" style="--c:#6b7479"><b></b><span>Доставка<em></em></span></div>
+  <div class="box" data-k="duty" style="--c:#b3161b"><b></b><span>Пошлина<em></em></span></div>
+  <div class="box" data-k="docs" style="--c:#8a5a2c"><b></b><span>Утильсбор и&nbsp;документы<em></em></span></div>
+ </div>
+ <div class="send"><a class="btn" href="#calc">Прислать расчёт в&nbsp;Telegram</a><a class="btn alt" href="#calc">В&nbsp;MAX</a><a class="btn alt" href="#calc">Перезвоните мне</a></div>
+ <p class="note">Машина от&nbsp;3 до&nbsp;5&nbsp;лет, до&nbsp;160&nbsp;л.&nbsp;с., для себя. Курс ЦБ <span id="date"></span>, пошлина по&nbsp;ставке за&nbsp;см³, утильсбор 5&#8239;200&nbsp;₽. Доставка и&nbsp;документы взяты для примера: сюда встанут ваши цифры.</p>
+</section>
+<footer><span>Концепт студии Termen</span><span>3D-модель машины: <a href="https://sketchfab.com/3d-models/none-9231f2d5e71a43dd87603dc0b339d99d" rel="noopener">thelightning</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.ru" rel="noopener">CC&nbsp;BY&nbsp;4.0</a>, цвет изменён</span></footer>
 <script>
-document.body.classList.remove('no-js');
 (function(){
-  var RATE=.58, FIX=180000+245000+5200+60000, f=function(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
-  var lot=document.getElementById('lot'), lv=document.getElementById('lotv'), tot=document.getElementById('total'), parts=document.getElementById('parts');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function calc(fl){var y=+lot.value, r=Math.round(y*RATE/1000)*1000;
-    lv.textContent='¥'+f(y); tot.textContent=f(r+FIX)+' ₽';
-    parts.textContent='лот '+f(r)+' · доставка 180 000 · пошлина 245 000 · утильсбор и оформление 65 200';
-    if(fl&&!reduce){tot.classList.remove('flash');void tot.offsetWidth;tot.classList.add('flash')}}
-  lot.addEventListener('input',function(){calc(true)}); calc(false);
-  var go=function(){document.getElementById('hero').classList.add('on')};
-  var car=document.querySelector('.car');
-  if(car.complete)requestAnimationFrame(go);else{car.addEventListener('load',go);setTimeout(go,2500)}
+ var $=function(i){return document.getElementById(i)},film=$('film'),stage=$('stage'),v=$('intro'),cv=$('seq'),cx=cv.getContext('2d'),bl=$('blink');
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,small=matchMedia('(max-width:860px),(max-aspect-ratio:1/1)').matches;
+ var N=91,dir=small?'media/seq-m/':'media/seq/',im=[],ready=false,cur=0,last=-1,done=false;
+ if(small){cv.width=1000;cv.height=562}
+ function src(i){return dir+('00'+i).slice(-3)+'.webp'}
+ function load(i){if(im[i])return;var a=new Image();a.decoding='async';a.src=src(i);a.onload=function(){a.ok=1;if(i===0||Math.abs(i-last)<3)last=-1};im[i]=a}
+ function near(i){for(var d=0;d<N;d++){if(im[i-d]&&im[i-d].ok)return im[i-d];if(im[i+d]&&im[i+d].ok)return im[i+d]}}
+ function blink(n){if(reduce||!n)return;bl.classList.add('on');setTimeout(function(){bl.classList.remove('on');setTimeout(function(){blink(n-1)},170)},190)}
+ function finish(){ // the car has stopped: unlock it, then say the line
+  if(done)return;done=true;load(0);for(var k=8;k<N;k+=8)load(k);setTimeout(function(){for(var k=1;k<N;k++)load(k)},250);
+  if(scrollY<20)blink(2);setTimeout(function(){stage.classList.add('ready');ready=true},scrollY<20?260:0)}
+ // ---- intro
+ stage.style.setProperty('--fx','50%');
+ if(reduce){load(0);done=true;ready=true;stage.classList.add('ready','scrub')}
+ else{
+  v.src=small?'media/intro-m.mp4':'media/intro.mp4';
+  v.addEventListener('ended',finish);
+  var go=function(){if(go.x)return;go.x=1;setTimeout(function(){if(done)return;var p=v.play();if(p)p.catch(function(){v.currentTime=v.duration||5;finish()})},500)};
+  v.addEventListener('canplaythrough',go);setTimeout(go,6000);
+  setTimeout(function(){if(!done&&v.currentTime===0)finish()},14000);
+ }
+ // ---- scroll
+ function seg(x,a,b,c,d){return Math.max(0,Math.min(1,Math.min((x-a)/(b-a),(d-x)/(d-c))))}
+ function show(id,o,dy){var e=$(id);e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden';e.style.transform='translateY('+dy+'px)'}
+ function tick(){
+  requestAnimationFrame(tick);
+  var H=film.offsetHeight-stage.offsetHeight,t=H>0?Math.max(0,Math.min(1,scrollY/H)):0;
+  if(!done){if(t>.01&&!reduce){v.pause();finish()}else{var k=v.duration?v.currentTime/v.duration:0;if(small)stage.style.setProperty('--fx',(50+7*k*k)+'%');return}}
+  cur+=(t-cur)*.14;if(Math.abs(t-cur)<.0004)cur=t;
+  var p=Math.min(1,cur/.94),i=Math.round(p*(N-1));
+  if(i>0||(im[0]&&im[0].ok&&cur>.0005)||reduce){if(i!==last){var a=near(i);if(a){cx.drawImage(a,0,0,cv.width,cv.height);stage.classList.add('scrub');if(a===im[i])last=i}}}
+  if(small)stage.style.setProperty('--fx',(57-7*Math.min(1,p*3)+(p>.75?-(p-.75)*60:0))+'%');
+  $('s0').style.opacity=1-Math.min(1,p/.09);$('s0').style.visibility=p>.1?'hidden':'visible';
+  var a1=seg(p,.16,.25,.40,.48),a2=seg(p,.52,.61,.74,.81),a3=seg(p,.86,.94,2,3);
+  show('s1',a1,(1-a1)*(p<.3?40:-40));show('s2',a2,(1-a2)*(p<.68?40:-40));show('s3',a3,(1-a3)*40);
+ }
+ tick();
+ var c=$('cta');c.addEventListener('mouseenter',function(){if(ready&&cur<.02)blink(2)});c.addEventListener('focus',function(){if(ready&&cur<.02)blink(2)});
+ // ---- calculator: real duty rates for a 3-5 year old car, live central bank rates
+ var R={EUR:89.65,JPY:.51473,KRW:.06308,CNY:12.3735,USD:83.36},C={
+  JPY:{s:'¥',min:400000,max:4000000,step:50000,v:1600000,sea:150000},KRW:{s:'₩',min:4000000,max:45000000,step:500000,v:16000000,sea:130000},
+  CNY:{s:'¥',min:30000,max:300000,step:5000,v:85000,sea:120000},USD:{s:'$',min:4000,max:40000,step:500,v:12000,sea:340000}},k='JPY',lot=$('lot'),vol=$('vol'),shown=0,raf;
+ function f(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+ function rate(cc){return cc<=1000?1.5:cc<=1500?1.7:cc<=1800?2.5:cc<=2300?2.7:cc<=3000?3:3.6}
+ function roll(to){cancelAnimationFrame(raf);var from=shown,t0=performance.now();(function st(){var t=Math.min(1,(performance.now()-t0)/420);t=1-Math.pow(1-t,3);shown=from+(to-from)*t;$('sum').textContent=f(shown);if(t<1&&!reduce)raf=requestAnimationFrame(st);else{shown=to;$('sum').textContent=f(to)}})()}
+ function calc(){
+  var c=C[k],cc=Math.round(vol.value*1000),p={lot:Math.round(lot.value*R[k]/1000)*1000,sea:c.sea,duty:Math.round(cc*rate(cc)*R.EUR/1000)*1000,docs:5200+115000},s=p.lot+p.sea+p.duty+p.docs,mx=Math.max(p.lot,p.sea,p.duty,p.docs);
+  $('lotv').textContent=c.s+'\u202f'+f(lot.value);$('volv').textContent=(+vol.value).toFixed(1).replace('.',',')+' л';
+  document.querySelectorAll('.box').forEach(function(b){var x=p[b.dataset.k];b.style.flexGrow=Math.max(.62,x/s*5);b.style.setProperty('--w',Math.max(8,x/mx*100)+'%');b.querySelector('em').textContent=f(x)+' ₽'});roll(s)}
+ function pick(n){k=n;var c=C[n];lot.min=c.min;lot.max=c.max;lot.step=c.step;lot.value=c.v;document.querySelectorAll('#seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===n)});calc()}
+ $('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.dataset.c)});lot.addEventListener('input',calc);vol.addEventListener('input',calc);
+ $('date').textContent='на 16.12.2026';pick('JPY');
+ fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function(r){return r.json()}).then(function(d){['EUR','JPY','KRW','CNY','USD'].forEach(function(x){R[x]=d.Valute[x].Value/d.Valute[x].Nominal});$('date').textContent='на '+d.Date.slice(0,10).split('-').reverse().join('.');calc()}).catch(function(){});
 })();
 </script>
 <script data-goatcounter="https://termen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
