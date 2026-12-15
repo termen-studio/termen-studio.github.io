@@ -7,142 +7,97 @@
 <title>Авто из Японии под ключ — концепт первого экрана</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
-:root{
-  --bg:#dfe1e1; --paper:#eceeed; --slip:#f9fafa; --ink:#1d2226; --muted:#4f565b;
-  --accent:#b3261e; --accent-hover:#9a1f18; --accent-ink:#f9fafa;
-  --m:12px;
-  --step-small:clamp(.8125rem,.79rem + .1vw,.875rem);
-  --step-body:clamp(1rem,.96rem + .2vw,1.0625rem);
-  --step-head:clamp(2.5rem,1.2rem + 2.6vw,3.5rem);
-  --font:"Onest",system-ui,sans-serif;
-}
+:root{--base:#0d0d0e;--ink:#f3f4f5;--muted:#a4a9ae;--accent:#d22f25;--accent-hover:#b8261d;--m:clamp(16px,2.2vw,32px);--font:"Inter Tight",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}
-body{font:400 var(--step-body)/1.5 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+html,body{background:var(--base)}
+body{font:400 1.0625rem/1.45 var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.stage{display:grid;grid-template-columns:46fr 54fr;gap:var(--m);padding:var(--m);min-height:100svh}
-.sheet{background:var(--paper);display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:20px clamp(24px,4vw,64px) 28px}
-.top{width:100%;display:flex;align-items:center;gap:24px;font-size:.9375rem}.top .mark{margin-right:auto}
-.top a{text-decoration:none;padding:8px 0}
-.top a:hover{text-decoration:underline;text-underline-offset:4px}
-.top .l{justify-self:start}.top .r{justify-self:end}
-.mark{font-weight:600;font-size:1.125rem;letter-spacing:-.01em;text-decoration:none}
-h1{margin-top:clamp(20px,4.2vh,48px);font-weight:600;font-size:var(--step-head);line-height:1;letter-spacing:-.035em;max-width:16ch}
-.lead{margin-top:16px;max-width:40ch;text-wrap:pretty;color:var(--ink);font-size:1.0625rem}
-.slip{margin-top:clamp(18px,3vh,30px);width:min(100%,470px);background:var(--slip);text-align:left;padding:16px 22px 26px;
-  clip-path:polygon(0 0, 100% 0, 100.000% 100%, 98.214% calc(100% - 9px), 96.429% 100%, 94.643% calc(100% - 9px), 92.857% 100%, 91.071% calc(100% - 9px), 89.286% 100%, 87.500% calc(100% - 9px), 85.714% 100%, 83.929% calc(100% - 9px), 82.143% 100%, 80.357% calc(100% - 9px), 78.571% 100%, 76.786% calc(100% - 9px), 75.000% 100%, 73.214% calc(100% - 9px), 71.429% 100%, 69.643% calc(100% - 9px), 67.857% 100%, 66.071% calc(100% - 9px), 64.286% 100%, 62.500% calc(100% - 9px), 60.714% 100%, 58.929% calc(100% - 9px), 57.143% 100%, 55.357% calc(100% - 9px), 53.571% 100%, 51.786% calc(100% - 9px), 50.000% 100%, 48.214% calc(100% - 9px), 46.429% 100%, 44.643% calc(100% - 9px), 42.857% 100%, 41.071% calc(100% - 9px), 39.286% 100%, 37.500% calc(100% - 9px), 35.714% 100%, 33.929% calc(100% - 9px), 32.143% 100%, 30.357% calc(100% - 9px), 28.571% 100%, 26.786% calc(100% - 9px), 25.000% 100%, 23.214% calc(100% - 9px), 21.429% 100%, 19.643% calc(100% - 9px), 17.857% 100%, 16.071% calc(100% - 9px), 14.286% 100%, 12.500% calc(100% - 9px), 10.714% 100%, 8.929% calc(100% - 9px), 7.143% 100%, 5.357% calc(100% - 9px), 3.571% 100%, 1.786% calc(100% - 9px), 0.000% 100%);font-variant-numeric:tabular-nums}
-.slip-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.slip-h b{font-weight:600}
-.slip-h span{font-size:.9375rem;color:var(--muted)}
-.lot{margin:10px 0 4px}
-.lot label{display:flex;justify-content:space-between;font-size:.9375rem;color:var(--muted)}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+nav{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;align-items:center;gap:28px;height:68px;padding:0 var(--m)}
+.mark{font-weight:600;font-size:1.0625rem;text-decoration:none;margin-right:auto}
+nav a:not(.mark){text-decoration:none;color:var(--muted);padding:8px 0;transition:color .2s}
+nav a:not(.mark):hover{color:var(--ink)}
+.lead{display:none}
+.scene{position:absolute;left:0;right:0;bottom:0;aspect-ratio:2400/1783;container-type:inline-size}
+.scene img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene .car{z-index:2;filter:brightness(.93) contrast(1.06)}
+h1{position:absolute;z-index:1;left:0;right:0;top:29.5%;text-align:center;font-weight:800;font-size:8.7cqw;line-height:.8;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
+.row{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:clamp(14px,2.4vh,26px);display:grid;grid-template-columns:1.25fr 1fr auto;gap:clamp(20px,3vw,48px);align-items:end;font-variant-numeric:tabular-nums}
+.price small,.lot label,.go small{display:block;color:var(--muted);font-size:.9375rem}
+.price b{display:block;font-weight:600;font-size:clamp(2rem,1.2rem + 1.9vw,3rem);line-height:1.05;letter-spacing:-.03em}
+.price .parts{color:var(--muted);font-size:.9375rem;margin-top:4px}
+.lot label{display:flex;justify-content:space-between;gap:12px}
 .lot output{color:var(--ink);font-weight:500}
-input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--ink);height:28px;cursor:pointer}
-.rows{list-style:none}
-.rows li{display:flex;align-items:baseline;gap:8px;padding:3px 0;font-size:1rem}
-.rows li::after{content:none}
-.rows .dots{flex:1;border-bottom:3px dotted #b9b6ad;transform:translateY(-4px)}
-.rows .v{white-space:nowrap}
-.total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px -22px 0;padding:12px 22px;background:var(--ink);color:var(--slip);font-weight:600}
-.total .v{font-size:clamp(2rem,1.1rem + 1.7vw,3.25rem);line-height:1;letter-spacing:-.03em}
-.note{margin-top:8px;font-size:var(--step-small);color:var(--muted);line-height:1.4}
-.btn{margin-top:clamp(14px,2vh,20px);width:min(100%,470px);text-align:center;display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:500;padding:16px 30px;transition:background .2s,transform .15s}
-.btn:hover{background:var(--accent-hover)}
-.btn:active{transform:translateY(1px)}
-.btn:focus-visible,.top a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.credit{margin-top:auto;padding-top:12px;font-size:var(--step-small);color:var(--muted)}
-.photo{position:sticky;top:var(--m);height:calc(100svh - 2*var(--m));overflow:hidden;background:#2a2e30}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:3% 50%;display:block;transform:scale(1.26);transform-origin:16% 92%;transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
-.photo.on img{transform:scale(1.2)}
-.bar{position:absolute;left:0;right:0;bottom:0;height:56px;background:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:.9375rem}
-.rows li,.total,.rise{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
-.rise{transform:translateY(20px);transition-duration:.7s}
-.rows li.in,.total.in,.rise.in{opacity:1;transform:none}
-.flash{animation:flash .6s ease}
-@keyframes flash{from{background:#efe3c8}to{background:transparent}}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;cursor:pointer}
+.go{text-align:right}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:16px 26px;transition:background .2s,transform .15s}
+.btn:hover{background:var(--accent-hover)}.btn:active{transform:translateY(1px)}
+.go small{margin-top:6px;font-size:.875rem}
+a:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* motion: the title rises from behind the roof */
+h1{transform:translateY(38%);opacity:0;transition:transform 1.4s cubic-bezier(.16,.8,.2,1),opacity .8s ease}
+.on h1{transform:none;opacity:1}
+.scene .bg{transform:scale(1.04);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+.on .scene .bg{transform:none}
+.row>*,.lead{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.on .row>*,.on .lead{opacity:1;transform:none}
+.on .row>:nth-child(1){transition-delay:.7s}.on .row>:nth-child(2){transition-delay:.8s}.on .row>:nth-child(3){transition-delay:.9s}.on .lead{transition-delay:.5s}
+.flash{animation:flash .5s ease}@keyframes flash{from{color:#ffd2cd}to{color:inherit}}
 @media (max-width:860px){
-  .stage{grid-template-columns:minmax(0,1fr)}
-  .total .v{font-size:1.75rem}
-  .top{gap:16px}
-  .photo{order:-1;height:36svh;position:relative;top:0;z-index:0}
-  .sheet{position:relative;z-index:1;padding:14px 16px 24px}
-  h1{font-size:9.6vw;margin-top:26px}
-  .bar{height:48px;font-size:.875rem;padding:0 14px}
-  .bar span:first-child{display:none}
-  .photo img{object-position:2% 50%;transform:none!important}
-  .slip-h{flex-direction:column;gap:2px}
-  .rows li{font-size:.9375rem}
-  .btn{width:100%;text-align:center}
+  .hero{height:auto;min-height:0;overflow:visible;padding-bottom:20px}
+  nav{position:relative}
+  nav a:not(.mark){display:none}
+  .lead{display:block;position:relative;padding:0 16px;margin-top:4px;color:var(--muted)}
+  .scene{position:relative;width:150vw;margin-left:-6vw;margin-top:8px}
+  h1{top:12.5%;left:calc(6vw + 16px);right:auto;text-align:left;font-size:10cqw;white-space:normal;line-height:.86}
+  .row{position:relative;left:0;right:0;bottom:0;margin-top:-6vw;padding:0 16px;grid-template-columns:1fr;gap:18px}
+  .go{text-align:left}.btn{display:block;text-align:center}
 }
-@media (prefers-reduced-motion:reduce){
-  .rows li,.total,.rise{opacity:1;transform:none;transition:none}
-  .photo img{transform:scale(1.2);transition:none}
-}
-.no-js .rows li,.no-js .total,.no-js .rise{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){h1,.scene .bg,.row>*,.lead{transition:none!important;transform:none!important;opacity:1!important}}
+.no-js h1,.no-js .row>*,.no-js .lead{opacity:1;transform:none}
 </style>
 </head>
 <body class="no-js">
-<main class="stage">
-  <section class="sheet" aria-labelledby="t">
-    <nav class="top" aria-label="Разделы">
-      <a class="mark" href="#">Авто под заказ</a>
-      <a href="#">Каталог</a>
-      <a href="#">Как везём</a>
-    </nav>
-    <h1 id="t" class="rise">Авто из&nbsp;Японии с&nbsp;ценой под&nbsp;ключ</h1>
-    <p class="lead rise">Подбираем на&nbsp;аукционах Японии, Кореи и&nbsp;Китая и&nbsp;везём до&nbsp;вашего города. Таможня и&nbsp;доставка уже в&nbsp;цене, которую вы видите до&nbsp;покупки.</p>
-
-    <div class="slip" aria-label="Пример расчёта под ключ">
-      <div class="slip-h rise"><b>Пример расчёта</b><span>Honda Vezel e:HEV Z, 2021, 1,5&nbsp;л</span></div>
-      <div class="lot rise">
-        <label for="lot">Цена лота на&nbsp;аукционе <output id="lotv" for="lot">¥2&#8239;150&#8239;000</output></label>
-        <input id="lot" type="range" min="1200000" max="3500000" step="50000" value="2150000">
-      </div>
-      <ul class="rows">
-        <li><span>Лот в&nbsp;Японии</span><i class="dots"></i><span class="v" id="r-lot">1&#8239;247&#8239;000&nbsp;₽</span></li>
-        <li><span>Доставка до&nbsp;порта</span><i class="dots"></i><span class="v">95&#8239;000&nbsp;₽</span></li>
-        <li><span>Фрахт до&nbsp;Владивостока</span><i class="dots"></i><span class="v">85&#8239;000&nbsp;₽</span></li>
-        <li><span>Таможенная пошлина</span><i class="dots"></i><span class="v">245&#8239;000&nbsp;₽</span></li>
-        <li><span>Утильсбор</span><i class="dots"></i><span class="v">5&#8239;200&nbsp;₽</span></li>
-        <li><span>ЭПТС и&nbsp;оформление</span><i class="dots"></i><span class="v">60&#8239;000&nbsp;₽</span></li>
-      </ul>
-      <div class="total"><span>Под ключ во&nbsp;Владивостоке</span><span class="v" id="r-total">1&#8239;737&#8239;200&nbsp;₽</span></div>
-      <p class="note">Цифры условные: курс 0,58&nbsp;₽ за&nbsp;иену, пошлина для машины 3–5&nbsp;лет, 1,5&nbsp;л.</p>
+<main class="hero" id="hero">
+  <nav aria-label="Разделы"><a class="mark" href="#">Авто под заказ</a><a href="#">Каталог</a><a href="#">Как везём</a><a href="#">Отзывы</a></nav>
+  <p class="lead">Подбираем на&nbsp;аукционах Японии, Кореи и&nbsp;Китая. Таможня и&nbsp;доставка уже в&nbsp;цене, которую вы видите до&nbsp;покупки.</p>
+  <div class="scene">
+    <img class="bg" src="media/scene_bg.webp" alt="" width="2400" height="1783">
+    <h1>Из&nbsp;Японии под&nbsp;ключ</h1>
+    <img class="car" src="media/scene_car.webp" alt="Белая Honda Vezel на мокрой улице в Японии" width="2400" height="1783">
+  </div>
+  <div class="row">
+    <div class="price">
+      <small>Honda Vezel e:HEV Z, 2021, 1,5&nbsp;л&nbsp;— под ключ во&nbsp;Владивостоке</small>
+      <b id="total">1&#8239;737&#8239;200&nbsp;₽</b>
+      <p class="parts" id="parts">лот 1&#8239;247&#8239;000 · доставка 180&#8239;000 · пошлина 245&#8239;000 · утильсбор и&nbsp;оформление 65&#8239;200</p>
     </div>
-
-    <a class="btn rise" href="#">Рассчитать мою машину</a>
-  </section>
-
-  <figure class="photo" id="photo">
-    <img data-lqip style="background:#2a211c url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAASACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDA+w6rrErXLx5Y9zxWrJpGq3VrDBcRqyIMDBqmviOSxlAmtg3qAahutemvpDPFI8Ij+7GDQgZqx+HZIwBFbfXJqZ9HltIjPtVSBymaox+MrshUW25A6mqst9dXtw80rOjdBjpikwRm3XMxzzUlqo8p+BRRSGaFui4Hyj8qmYAZwBRRTA//2Q==) center/cover" src="media/vezel.jpg" alt="Белая Honda Vezel под дождём у японского дома с тёмными деревянными решётками" width="2400" height="1350">
-    <figcaption class="bar"><span>Honda Vezel e:HEV Z, Япония</span><span>Концепт · фото: Oq10pass, CC0, Wikimedia Commons</span></figcaption>
-  </figure>
+    <div class="lot">
+      <label for="lot">Цена лота на&nbsp;аукционе <output id="lotv" for="lot">¥2&#8239;150&#8239;000</output></label>
+      <input id="lot" type="range" min="1200000" max="3500000" step="50000" value="2150000">
+    </div>
+    <div class="go">
+      <a class="btn" href="#">Рассчитать мою машину</a>
+      <small>Таможня и&nbsp;доставка уже в&nbsp;цене</small><small>Концепт, цифры условные · фото: Oq10pass, CC0</small>
+    </div>
+  </div>
 </main>
 <script>
 document.body.classList.remove('no-js');
 (function(){
-  var RATE=0.58, FIXED=95000+85000+245000+5200+60000;
-  var fmt=function(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
-  var lot=document.getElementById('lot'), lotv=document.getElementById('lotv'),
-      rl=document.getElementById('r-lot'), rt=document.getElementById('r-total');
+  var RATE=.58, FIX=180000+245000+5200+60000, f=function(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
+  var lot=document.getElementById('lot'), lv=document.getElementById('lotv'), tot=document.getElementById('total'), parts=document.getElementById('parts');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function calc(flash){
-    var yen=+lot.value, rub=Math.round(yen*RATE/1000)*1000;
-    lotv.textContent='¥'+fmt(yen);
-    rl.textContent=fmt(rub)+' ₽';
-    rt.textContent=fmt(rub+FIXED)+' ₽';
-    if(flash&&!reduce){[rl,rt].forEach(function(e){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')})}
-  }
-  lot.addEventListener('input',function(){calc(true)});
-  calc(false);
-  var rise=[].slice.call(document.querySelectorAll('.rise:not(.btn)')), btn=document.querySelector('.btn');
-  var items=[].slice.call(document.querySelectorAll('.rows li')).concat([document.querySelector('.total'),btn]);
-  if(reduce){rise.concat(items).forEach(function(e){e.classList.add('in')})}
-  else{rise.forEach(function(e,i){setTimeout(function(){e.classList.add('in')},60+i*80)});
-    items.forEach(function(e,i){setTimeout(function(){e.classList.add('in')},480+i*140)})}
-  requestAnimationFrame(function(){document.getElementById('photo').classList.add('on')});
+  function calc(fl){var y=+lot.value, r=Math.round(y*RATE/1000)*1000;
+    lv.textContent='¥'+f(y); tot.textContent=f(r+FIX)+' ₽';
+    parts.textContent='лот '+f(r)+' · доставка 180 000 · пошлина 245 000 · утильсбор и оформление 65 200';
+    if(fl&&!reduce){tot.classList.remove('flash');void tot.offsetWidth;tot.classList.add('flash')}}
+  lot.addEventListener('input',function(){calc(true)}); calc(false);
+  var go=function(){document.getElementById('hero').classList.add('on')};
+  var car=document.querySelector('.car');
+  if(car.complete)requestAnimationFrame(go);else{car.addEventListener('load',go);setTimeout(go,2500)}
 })();
 </script>
 <script data-goatcounter="https://termen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
