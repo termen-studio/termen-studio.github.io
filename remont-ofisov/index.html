@@ -25,17 +25,17 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px;fo
 .links{display:flex;gap:28px}
 .links a{text-decoration:none;padding:8px 0}
 .links a:hover{text-decoration:underline;text-underline-offset:4px}
-.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:end;padding:clamp(16px,3.5vh,40px) 0 clamp(24px,4vh,40px)}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:start;padding:clamp(16px,3.5vh,40px) 0 clamp(24px,4vh,40px)}
 h1{grid-column:1/8;font-weight:700;font-size:clamp(2.6rem,5.3vw,5.25rem);line-height:.98;letter-spacing:-.045em}
 .side{grid-column:8/13}
-.lead{max-width:44ch}
+.lead{max-width:30ch;font-size:clamp(1.25rem,1rem + .6vw,1.5rem);line-height:1.3;font-weight:500;text-wrap:pretty}
 .fears{list-style:none;margin-top:18px;display:grid;gap:10px}
-.fears li{padding-left:28px;position:relative;max-width:46ch}
+.fears li{padding-left:28px;position:relative;max-width:46ch;text-wrap:pretty}
 .fears li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;background:var(--accent)}
 .fears b{font-weight:700}
 .band{position:relative;height:clamp(380px,49vh,480px);overflow:hidden;background:#c9cdca}
 .band img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;transform:scale(1.32);transform-origin:46% 58%}
-.sheet{position:absolute;right:28px;bottom:28px;width:min(540px,calc(100% - 56px));background:var(--sheet);padding:20px 22px 22px;font-variant-numeric:tabular-nums}
+.sheet{position:absolute;right:0;bottom:0;width:min(540px,calc(100% - 56px));background:var(--sheet);padding:20px 22px 22px;font-variant-numeric:tabular-nums}
 .sheet-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .sheet-h b{font-weight:700;font-size:1.125rem}
 .sheet-h output{font-weight:700}
@@ -48,7 +48,8 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px;margin:6px 0 8p
 .g li.uk span{font-weight:700}
 .sum{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px}
 .sum p{font-size:1rem;line-height:1.35}
-.sum strong{font-weight:700}
+.sum strong{display:flex;align-items:baseline;gap:10px;font-weight:700}
+.sum strong #tn{font-size:clamp(3rem,2rem + 2vw,4rem);line-height:.9;letter-spacing:-.05em}
 .btn{display:inline-block;white-space:nowrap;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:14px 22px;transition:background .2s,transform .15s}
 .btn:hover{background:var(--accent-hover)}
 .btn:active{transform:translateY(1px)}
@@ -64,9 +65,9 @@ a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offs
   h1{font-size:clamp(2.4rem,10vw,3.6rem)}
   .side{margin-top:18px}
   .band{height:auto;overflow:visible;background:none}
-  .band img{height:52svh;transform:none}
+  .band img{height:48svh;transform:none;object-position:50% 75%}
   .sheet{position:static;width:100%;margin-top:0}
-  .g li{grid-template-columns:132px 1fr;font-size:.9375rem}
+  .g li{grid-template-columns:152px 1fr;font-size:.9375rem}
   .sum{flex-direction:column;align-items:stretch}
   .btn{text-align:center}
   .foot{flex-direction:column;gap:4px}
@@ -89,7 +90,7 @@ a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offs
     <div class="side">
       <p class="lead rise">Отделываем офисы в&nbsp;бизнес-центрах под&nbsp;ключ: от&nbsp;проекта до&nbsp;уборки перед въездом.</p>
       <ul class="fears">
-        <li class="rise"><b>Срок</b> записан в&nbsp;договоре, за&nbsp;каждый день просрочки платим мы.</li>
+        <li class="rise"><b>Срок</b> записан в&nbsp;договоре, за&nbsp;каждый день просрочки платим&nbsp;мы.</li>
         <li class="rise"><b>Смета</b> фиксируется до&nbsp;начала работ и&nbsp;не&nbsp;растёт по&nbsp;ходу.</li>
         <li class="rise"><b>Управляющую компанию БЦ</b> берём на&nbsp;себя: проект, допуск, пропуска.</li>
       </ul>
@@ -110,7 +111,7 @@ a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offs
         <li><span>Сдача и&nbsp;уборка</span><i class="t"><i class="b"></i></i></li>
       </ul>
       <div class="sum">
-        <p><strong id="total">48 рабочих дней</strong><br>из&nbsp;них согласование с&nbsp;УК&nbsp;— <span id="ukd">5</span>, его ведём мы</p>
+        <p><strong><span id="tn">48</span><span id="tw">рабочих дней</span></strong>из&nbsp;них согласование с&nbsp;УК&nbsp;— <span id="ukd">5</span>, его ведём&nbsp;мы</p>
         <a class="btn" href="#">Получить смету</a>
       </div>
     </div>
@@ -122,7 +123,7 @@ a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offs
 document.body.classList.remove('no-js');
 (function(){
   var area=document.getElementById('area'), out=document.getElementById('areav'),
-      bars=[].slice.call(document.querySelectorAll('#g .b')), tot=document.getElementById('total'), ukd=document.getElementById('ukd');
+      bars=[].slice.call(document.querySelectorAll('#g .b')), tn=document.getElementById('tn'), tw=document.getElementById('tw'), ukd=document.getElementById('ukd');
   function plural(n){var a=n%10,b=n%100;return (a===1&&b!==11)?'рабочий день':(a>=2&&a<=4&&(b<10||b>=20))?'рабочих дня':'рабочих дней'}
   function plan(){
     var A=+area.value, c=Math.ceil;
@@ -131,7 +132,7 @@ document.body.classList.remove('no-js');
     var st=[[0,d1],[s2,d2],[s3,d3],[s4,d4],[s5,d5],[s6,d6]];
     st.forEach(function(x,i){bars[i].style.left=(x[0]/T*100)+'%';bars[i].style.width=(x[1]/T*100)+'%'});
     out.textContent=A.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' м²';
-    tot.textContent=T+' '+plural(T); ukd.textContent=d2;
+    tn.textContent=T; tw.textContent=plural(T); ukd.textContent=d2;
   }
   area.addEventListener('input',plan); plan();
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
